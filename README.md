@@ -52,6 +52,8 @@ DB_PASSWORD=contraseña_del_usuario_root
 8. **Start the development server** `python manage.py runserver`
 9. Have fun testing the server at `http://127.0.0.1:8000/`
 
+To run the tests (they use an in-memory SQLite DB, so MySQL is not needed): `python manage.py test --settings=plantsitters.test_settings`
+
 &nbsp;
 
 > Note: To manage tasks you need to be authenticated. To do so, you will have to add a **token** to your requests to the server. You can easily get one by entering your user details at `api-token-auth/`. Also keep in mind that to delete tasks, you must be an admin or the user who created them.
