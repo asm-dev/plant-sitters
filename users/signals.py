@@ -7,6 +7,8 @@ from .models import User
 
 @receiver(post_migrate)
 def create_user_groups(sender, **kwargs):
+    if sender.name != "tasks":
+        return
     requester_group, created = Group.objects.get_or_create(name="Requester")
     if created:
         task_content_type = ContentType.objects.get_for_model(Task)
