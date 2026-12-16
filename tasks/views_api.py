@@ -20,7 +20,7 @@ def link_task_to_plantsitter(request, task_id, user_id):
         task = Task.objects.get(id=task_id)
         user = User.objects.get(id=user_id)
         if not user.is_plantsitter:
-            return Response({"error": "User is registered as a plantsitter"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "User is not a plantsitter"}, status=status.HTTP_400_BAD_REQUEST)
         task.plantsitter = user
         task.save()
         return Response(TaskSerializer(task).data, status=status.HTTP_200_OK)
